@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import moon from "../assets/moon.jpg";
 import SectionKicker from "../presentation/SectionKicker.astro";
 import CalendarWidget from "./CalendarWidget.astro";
 import DadawalletPhones from "./DadawalletPhones.astro";
@@ -9,6 +11,29 @@ import TodoPhones from "./TodoPhones.astro";
 <section class="section wrap" id="projects">
   <SectionKicker index="01" label="Portfolio" />
   <h2>Featured Projects</h2>
+
+  <article class="card lunar">
+    <ProjectCopy
+      eyebrow="Web app"
+      tags={["NASA Hackathon"]}
+      title="Lunar Landing Site Navigator"
+      description="Built as part of a five-person team for a NASA hackathon, our Lunar Landing Site Navigator tackles the challenge of comparing candidate landing sites across the Moon. With a special focus on the lunar south pole, where rugged terrain heavily impacts sunlight and direct-to-Earth communication. By organizing and visualizing lunar geospatial data, our project makes evaluating and comparing potential landing zones clearer and more accessible."
+    >
+      <a class="link" href="https://github.com/Datanauts-Nasa-Space-Apps-Challenge/frontend" target="_blank" rel="noreferrer">
+        View code on GitHub
+        <span aria-hidden="true">→</span>
+      </a>
+    </ProjectCopy>
+    <div class="moon">
+      <Image
+        src={moon}
+        alt="Full view of the Moon's near side captured by NASA's Lunar Reconnaissance Orbiter"
+        widths={[320, 640, 960]}
+        sizes="(max-width: 900px) 70vw, 360px"
+        loading="lazy"
+      />
+    </div>
+  </article>
 
   <article class="card dadawallet">
     <ProjectCopy
@@ -96,6 +121,25 @@ import TodoPhones from "./TodoPhones.astro";
 
   .dadawallet :global(.desc) {
     max-width: 48ch;
+  }
+
+  .lunar :global(.desc) {
+    max-width: 56ch;
+  }
+
+  .moon {
+    display: flex;
+    justify-content: center;
+  }
+
+  .moon img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(220, 225, 240, 0.12);
   }
 
   .card + .card {
